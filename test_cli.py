@@ -15,6 +15,10 @@ class Cases(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(result.stdout.strip(), expected)
 
+    def test_input_boundaries(self):
+        self.check(['--text', '\x9b31mred\x9b0m'], '', 'red')
+        self.check(['--text', 'x[31m'], '', 'x[31m')
+
     def test_examples(self):
         self.check([], '\x1b[31mred\x1b[0m\n', 'red')
         self.check([], 'x\x1b[2Ky', 'xy')
